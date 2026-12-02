@@ -18,7 +18,8 @@ python -m http.server 8000
 ```
 
 Buka `http://localhost:8000` di browser (Chrome/Edge), lalu klik **Mulai Kamera & Auto-Record**.
-Untuk deploy ke Vercel, cukup import repository ini di Vercel dengan preset **Other** (root directory).
+
+Buka `https://hand-tracking-dusky.vercel.app/` di browser (Chrome/Edge), **Untuk vercel langsung siap digunakan**
 
 ## Cara Menjalankan Versi Python (Desktop)
 
