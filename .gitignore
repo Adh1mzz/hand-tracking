@@ -1,0 +1,7 @@
+.venv/
+.venv-1/
+.vscode/
+__pycache__/
+*.pyc
+recordings/
+hand_landmarker.task

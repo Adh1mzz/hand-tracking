@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070913" />
+  <title>Hand Tracking Filter — Audio Sync & Auto Record</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hidden video source for webcam capture -->
+    <video id="webcam" playsinline muted autoplay></video>
+
+    <!-- Main 60 FPS output canvas -->
+    <canvas id="output-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud-top">
+      <div class="status-group">
+        <span class="badge badge-fps" id="fps-badge">FPS: --</span>
+        <span class="badge badge-audio" id="audio-badge">Audio: Loading</span>
+        <span class="badge badge-filter hidden" id="filter-badge">NONE</span>
+      </div>
+
+      <div class="rec-pill hidden" id="rec-pill" aria-live="polite">
+        <span class="rec-dot"></span>
+        <span id="rec-timer">REC 00:00</span>
+      </div>
+    </header>
+
+    <!-- Start Overlay (needed to unlock webcam & Web Audio API across desktop/mobile browsers) -->
+    <div class="start-overlay" id="start-overlay">
+      <div class="start-card">
+        <div class="start-glow"></div>
+        <p class="eyebrow">AI HAND TRACKING STUDIO</p>
+        <h1>Neon Hand Filter<br /><span>&amp; Audio Sync</span></h1>
+        <p class="subtitle">
+          Deteksi 2 tangan real-time 60 FPS dengan efek <strong>Thunderstorm</strong>,
+          <strong>Flying Love</strong>, dan <strong>Cyberpunk Laser Club</strong> plus auto-record video &amp; audio.
+        </p>
+
+        <div class="gesture-guide">
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">&#128078;</span>
+            <div>
+              <strong>1 / 2 Jempol Bawah</strong>
+              <small>Extreme Thunderstorm</small>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">&#129782;</span>
+            <div>
+              <strong>Bentuk Hati 2 Tangan</strong>
+              <small>Flying Love</small>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-icon" aria-hidden="true">&#129304;</span>
+            <div>
+              <strong>1 / 2 Jari Metal</strong>
+              <small>Cyberpunk Laser Club</small>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="start-btn">
+          Mulai Kamera &amp; Auto-Record
+        </button>
+        <p class="hint-text" id="start-status">Izinkan akses kamera saat diminta oleh browser.</p>
+      </div>
+    </div>
+
+    <!-- Bottom HUD Controls -->
+    <footer class="hud-bottom hidden" id="hud-bottom">
+      <div class="controls-bar">
+        <button type="button" class="ctrl-btn ctrl-rec active" id="rec-btn" title="Mulai / Stop Rekaman [R]">
+          <span class="btn-dot"></span>
+          <span id="rec-btn-label">Stop &amp; Simpan</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="mirror-btn" title="Mirror Kamera [M]">
+          Mirror: ON
+        </button>
+        <button type="button" class="ctrl-btn" id="flip-cam-btn" title="Ganti Kamera Depan/Belakang">
+          Kamera
+        </button>
+        <button type="button" class="ctrl-btn" id="mute-btn" title="Mute / Unmute Audio [A]">
+          Audio: ON
+        </button>
+        <a class="ctrl-btn ctrl-download hidden" id="download-link" download>
+          Unduh Video
+        </a>
+      </div>
+      <div class="toast hidden" id="toast"></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
